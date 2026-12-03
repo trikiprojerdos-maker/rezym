@@ -101,6 +101,20 @@ button.d.lock{opacity:.45;cursor:not-allowed;background:repeating-linear-gradien
 #achList .no b{color:#9a8a6a}
 #achList .no svg{filter:grayscale(1);opacity:.45}
 #rag{display:none}
+.runrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.sw{display:grid;justify-items:center;gap:8px;cursor:pointer;user-select:none;position:relative}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:64px;height:36px;background:#8a7a5a;box-shadow:0 0 0 3px var(--ink),inset 3px 3px 0 rgba(0,0,0,.25);position:relative;display:block}
+.sw i{position:absolute;top:4px;left:4px;width:28px;height:28px;background:var(--paper);box-shadow:inset -3px -3px 0 var(--paper2),inset 3px 3px 0 var(--hi);transition:left .15s steps(3)}
+.sw input:checked+.tr{background:var(--ok)}
+.sw input:checked+.tr i{left:32px}
+.sw input:focus-visible+.tr{outline:3px dashed var(--hot);outline-offset:4px}
+.swhint{margin:12px 0 0;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.swhint b{color:var(--ink)}
+.sw b{font:7px/1.6 "Press Start 2P",monospace;text-align:center;max-width:96px}
+#voidov{position:fixed;inset:0;z-index:9;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;display:grid;place-items:center;text-align:center;color:#fff;font:12px/1.9 "Press Start 2P",monospace;padding:24px}
+#voidov.on{opacity:1;pointer-events:auto}
+#voidov a{color:#3ccf5e;display:inline-block;margin-top:18px}
 #ban{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%) scale(0);z-index:7;width:min(640px,calc(100vw - 32px));text-align:center;transition:transform .25s steps(5);pointer-events:none}
 #ban.show{transform:translate(-50%,-50%) scale(1)}
 #ban p{margin:0;font:clamp(14px,4.2vw,24px)/1.6 "Press Start 2P",monospace;color:#b3122b}
@@ -121,7 +135,8 @@ button.d.lock{opacity:.45;cursor:not-allowed;background:repeating-linear-gradien
       <label for="fio">ТВОЄ ПІБ</label>
       <textarea id="fio" rows="1" autocomplete="name" placeholder="Введи ПІБ" spellcheck="false"></textarea>
       <div class="err" id="err"></div>
-      <button class="btn lazy" id="lazy" type="button">ПРОЙТИ ТЕСТ</button>
+      <div class="runrow"><button class="btn lazy" id="lazy" type="button">ПРОЙТИ ТЕСТ</button><label class="sw" title="Швидке проходження: одразу 7 і 6 навмання"><input type="checkbox" id="fast"><span class="tr"><i></i></span><b>ШВИДКЕ ПРОХОДЖЕННЯ</b></label></div>
+      <p class="swhint">Увімкни перемикач <b>«Швидке проходження»</b> — і тест пройде сам: 7 і 6 навмання, одразу у форму.</p>
       <button class="btn small med" id="zen" type="button">РЕЖИМ МЕДИТАЦІЇ</button>
     </section>
     <p class="tip">Тицяй по пташках і світлячках</p>
@@ -141,6 +156,7 @@ button.d.lock{opacity:.45;cursor:not-allowed;background:repeating-linear-gradien
 </div>
 <canvas id="live" class="layer"></canvas>
 <div id="pops"></div>
+<div id="voidov" aria-live="polite"><div id="voidtx"></div></div>
 <button class="ico" id="clean" type="button" aria-label="Протерти екран" title="Протерти екран"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#e8b089" d="M3 0h4v3h-4z"/><path fill="#5a86b8" d="M1 3h8v5h-8z"/><path fill="#7fa8d6" d="M1 3h8v1h-8z"/><path fill="#3e6696" d="M2 4h1v4h-1zM5 4h1v4h-1zM8 4h1v4h-1z"/><path fill="#5a86b8" d="M1 8h1v2h-1zM3 8h1v1h-1zM6 8h1v2h-1zM8 8h1v1h-1z"/></svg></button>
 <button class="ico" id="achBtn" type="button" aria-label="Ачівки" title="Ачівки"><svg viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#2a1a10" d="M4 0h1v2h1v1h3v1h-1v1h-1v1h1v3h-1v-1h-2v-1h-1v1h-2v1h-1v-3h1v-1h-1v-1h-1v-1h3v-1h1z"/><path fill="#ffcc33" d="M4 2h1v1h1v1h1v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h1v-1h1z"/><path fill="#fff3b0" d="M4 2h1v1h-1z"/></svg><span id="achN"></span></button>
 <div id="achM" hidden><div class="px box" role="dialog" aria-modal="true" aria-labelledby="achH"><div class="head"><h2 id="achH">АЧІВКИ</h2><span class="who" id="achCount"></span></div><ul id="achList"></ul><button class="btn small" id="achClose" type="button">ЗАКРИТИ</button></div></div>
@@ -334,6 +350,32 @@ function drawBugs(dt){
     if(b.rx<3||b.rx>cr.w-3){b.a=Math.PI-b.a;b.rx=Math.max(3,Math.min(cr.w-3,b.rx))}if(b.ry<3||b.ry>cr.h-3){b.a=-b.a;b.ry=Math.max(3,Math.min(cr.h-3,b.ry))}
     const x=cr.l+b.rx,y=cr.t+b.ry;if(y>-6&&y<H+6)spriteP(lx,b.t.f,x,y,b.t.pal,Math.cos(b.a)<0)}}
 
+/* ---------- vortex ---------- */
+let vortexOn=null;
+function vortexStep(dt,now){
+  const v=vortexOn,k=Math.min(1,(now-v.t0)/2800),cx=W/2,cy=H/2,maxR=Math.hypot(W,H)*.55,r=8+maxR*Math.min(1,k*1.4),rot=(now-v.t0)/180;
+  const pull=o=>{const dx0=o.x-cx,dy0=o.y-cy;let d=Math.hypot(dx0,dy0),a=Math.atan2(dy0,dx0);if(d<r){a+=.12*dt;d*=1-.04*dt}o.x=cx+Math.cos(a)*d;o.y=cy+Math.sin(a)*d;if(o.vx!=null&&d<r)o.vx=0};
+  birds.forEach(pull);flies.forEach(f=>{pull(f);f.tx=f.x;f.ty=f.y});paras.forEach(pull);if(plane)pull(plane);
+  const ARMS=6,cols=['#1a0033','#3b0a6b','#6a1fc2','#a14bff','#d9b8ff'];
+  for(let arm=0;arm<ARMS;arm++)for(let t=0;t<1;t+=.012){const a=arm*6.283/ARMS+t*7-rot,rr=t*r;lx.fillStyle=cols[Math.min(4,Math.floor(t*5))];lx.fillRect(Math.round(cx+Math.cos(a)*rr),Math.round(cy+Math.sin(a)*rr),2,2)}
+  circ(lx,cx,cy,Math.max(3,r*.14),'#000');
+  for(let i=0;i<4*dt;i++){const a=R()*6.283,d=maxR*rnd(.8,1.1);const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d,sp=rnd(.8,1.6);
+    parts.push({x,y,vx:-Math.cos(a)*sp-Math.sin(a)*sp*.8,vy:-Math.sin(a)*sp+Math.cos(a)*sp*.8,g:0,life:d/sp*.8,col:pick(['#5db14a','#3f8a33','#6b4226','#94cdf3','#ffe066','#ff8fb3']),sz:R()<.4?2:1})}
+  const a=Math.min(6,1+k*8)*S;live.style.transform=`translate(${Math.round(rnd(-a,a))}px,${Math.round(rnd(-a,a))}px)`;
+}
+async function vortex(url){
+  bugs=[];goo=[];drips=[];document.documentElement.style.background=document.body.style.background='#0b0014';document.querySelectorAll('.ico').forEach(e=>e.style.visibility='hidden');
+  const o=`50% ${Math.round(scrollY+innerHeight/2)}px`;stage.style.transformOrigin=o;bg.style.transformOrigin='50% 50%';
+  const tr='transform 2.6s cubic-bezier(.55,0,.9,.55),filter 2.6s';stage.style.transition=bg.style.transition=tr;
+  vortexOn={t0:performance.now()};txt('ЩО ЦЕ?!',W/2,H*.3,'#d9b8ff');
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  stage.style.transform='rotate(600deg) scale(0)';bg.style.transform='rotate(-420deg) scale(0)';stage.style.filter=bg.style.filter='hue-rotate(160deg) saturate(2)';
+  await wait(2300);$('voidtx').textContent='ПЕРЕНОСИМО ДО ФОРМИ...';$('voidov').classList.add('on');
+  await wait(900);
+  try{location.href=url}catch(e){}
+  setTimeout(()=>{const t=$('voidtx');t.textContent='Якщо форма не відкрилась:';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='ВІДКРИТИ ФОРМУ';t.appendChild(document.createElement('br'));t.appendChild(a)},1600);
+}
+
 /* ---------- loop ---------- */
 let last=performance.now(),gt=0;
 function frame(now){
@@ -351,7 +393,7 @@ function frame(now){
   if(plane)planeStep(dt);
   if(paras.length)parasStep(dt);
   for(const o of [...overlays])o.draw(lx);
-  if(shakeT>0){shakeT-=dt*16.67;const a=shakeA*S;const tr=`translate(${Math.round(rnd(-a,a))}px,${Math.round(rnd(-a,a))}px)`;stage.style.transform=bg.style.transform=live.style.transform=tr}else if(stage.style.transform)stage.style.transform=bg.style.transform=live.style.transform='';
+  if(vortexOn){vortexStep(dt,now)}else if(shakeT>0){shakeT-=dt*16.67;const a=shakeA*S;const tr=`translate(${Math.round(rnd(-a,a))}px,${Math.round(rnd(-a,a))}px)`;stage.style.transform=bg.style.transform=live.style.transform=tr}else if(stage.style.transform)stage.style.transform=bg.style.transform=live.style.transform='';
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -483,7 +525,7 @@ async function boom(x,y){
 }
 let swallow=false;
 addEventListener('pointerdown',e=>{
-  if(!$('achM').hidden||e.target.closest('.ico'))return;
+  if(!$('achM').hidden||vortexOn||e.target.closest('.ico,#lazy,#go,#shuf,.sw,#fio,#zen,#unzen'))return;
   const x=e.clientX/S,y=e.clientY/S;
   if(plane&&plane.st==='fly'&&Math.abs(plane.x-x)<11&&Math.abs(plane.y-y)<7){hitPlane(x,y);swallow=true;return}
   for(const m of paras){if(Math.hypot(m.x-x,m.y-y)<6||(m.st==='chute'&&Math.hypot(m.x-x,m.y-9-y)<6)){paras.splice(paras.indexOf(m),1);if(m.st==='chute')burst(m.x,m.y-9,10,['#f4f6fa','#c9cfd8','#e8251a'],1,.04,false);kill(m.x,m.y,'m');swallow=true;return}}
@@ -527,6 +569,7 @@ $('lazy').addEventListener('click',async()=>{
   const name=$('fio').value.replace(/\s+/g,' ').trim();
   if(name.length<2){$('err').textContent='Спочатку впиши прізвище!';$('fio').focus();return}
   $('err').textContent='';
+  if($('fast').checked){busy=true;$('lazy').disabled=true;picks=Q.map(()=>R()<.5?7:6);render();vortex($('go').href);return}
   busy=true;$('lazy').disabled=true;roll();render();
   try{await attack($('lazy'))}catch(e){}
   $('res').classList.add('show');busy=false;$('lazy').disabled=false;
