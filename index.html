@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Режим лені</title>
+<link rel="manifest" id="manif">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADvklEQVR4Xu3dv4scdRjAYU8OwYSQwsrGysJGiNgcVmJpo52gCLZpU9gGW4u0ltoI2uk/IFaSRhRsLKwsIoiCIZha7GRH2a/zmbnduX2e8u52uBk+vMvL7I+zNz5+8ATM9eTcB8LfBEQiIBIBkQiI5Dw9miPwxXvPzvgv3vzklxmPmjKBSAREIiASAZEIiMQWtnnTfWq6ly21c9nCWJinMBIBkQiIREAktrDNG7kXtt5eZgKRCIhEQCQCIhEQiS1s8+bd5xrZ3UaObAKRCIhEQCQCIhEQiS3sRI28jnGECUQiIBIBkQiIREAk59effiodYGnf33l+7yFv3ftp799cVUtdn0/fembvJRppwwQiERCJgEgERCIgkgPfC5vuFPc/eGHvCV1MNrWrupetd33e+fz3vdd5hAlEIiASAZEIiERAJAfewuaZbmpXYy+bt3MdlglEIiASAZEIiERAJBvYwm7cvLNzio8e3tv5yRb3snk718jVuEwmEImASAREIiASAZFsYAubGtlEjm0vW2rnOjYmEImASAREIiASAZFsYAub3vlaysgnXRzWeue+FBOIREAkAiIREImASM7e/uy3dID/Y979ILqLuz/uHGSpzzMxgUgERCIgEgGRCIhkA/fCfvju551TfPGl59JJb9m8q7He6zNNIBIBkQiIREAkAiJZcQtb6s7XKe9cU8d2NUwgEgGRCIhEQCQCIllxC5tn+tq5ESPfMnb8tnjuJhCJgEgERCIgEgGRHN0WdjX2qXm2eO4mEImASAREIiASAZEc3RZ2WI8/3H0P2ohr72/vfWpLvVPMBCIREImASAREIiCSDWxhNx6+unOKj25+nU76v7325+OdX351/drOT6Z/c3+l/+bfXObVGGECkQiIREAkAiIREMkGtrD1dq7p+7BGXhM43bnmHWeepa7GUp9dbwKRCIhEQCQCIhEQie8LO1G2MI6CpzASAZEIiERAJAe+F3aZd5FOx8hnLfrWZo6CpzASAZEIiERAJGfvfvl6OsDSvr39zd5Djrxu8HSM7Fwvf/TKShfEBCIREImASAREIiCSA98LmxrZFy4GNrXTMXLF1mMCkQiIREAkAiIREMnRbWEjDrt38E8mEImASAREIiASAZGc//rgj3QATpsJRCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8hd/s6pLplbfBgAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADpUlEQVR4Xu3dr2tVYRzH8TsZgo6xYLKYDBZBsQyTGC3aBEWwWg1WsRpWjVoEbfoPiElWRMFiMBkmiIJDXBbb9pydPfdzd8/OOdfXKw4373Mc7+f7nPvDpetPtyawn2MuC238cuCXg5xyoBzklvNvoQev7p5O/9Ybz76l31KwrWBbIaccKAc5A+k4FNNlcz49/PjZZFvBtkJOOVAOcspBK6eVcajePu/i/KIcmDnIKQfKQU45cFoZuRmeOqkecKo/Uzkwc5BTDpSDnNvnC6v6+qAq2wq2FXLKgXKQUw5aLa+cOD6Ey/Px/tmDH8aFjS9DeJxHYy5X4/nNUwc/2uo/vXJg5iCnHCgHuX5unzcHrs1H5w5+8OuNiXVhRtSOrsbtlz/z34c9bCvYVsgpB8pBTjlo1c9pZQbN48x4zy/F8aR6UuuLcmDmIKccKAc55WCEp5XVtfu7H/Xv7Y1iEdXzy0CefJnhqZNi7ZPJPss/AsqBmYOccqAc5EZz+3yaGa0YUfu6v57eHW8ubSBsK9hWyCkHykFOOWg13NNK83754VXfg9qLLlY6F8qBmYOccqAc5JSDVku3Xvw4gsuTPt1Aav3h5+JbDv9aJ+XAzEFOOVAOcsO9ff7pw9fdyzl/8Uy+urEq1j6Z1JffxWvxbSvYVsgpB8pBTjlo1clpZYZ3hzb9V8eTwkDWrhyYOcgpB8pBrpOBdAbNlyNUDfYTGqvGsljbCrYVcsqBcpBTDloN5bQy3qPHDMayWOXAzEFOOVAOcsrB4E8rvdh5vOfdD9M4+WA075A4/KeyKgdmDnLKgXKQG8rt86bV7Su7v/h77W2+uoqrf3aKP/Fm5WTxleLPbNZ+5lwUa//3PzV1sPwq2wq2FXLKgXKQUw5aDfe00sV8XrwnYJoX3RTHk+a7Cqb5Iam5rL14qDN88qRyYOYgpxwoBznloJUPxl9YTit0yLaCgZScctCqn9vnR3MTeoFN89lAM9wvLygHZg5yyoFykFMOWi3deX1tCJfn/b13Bz+MLl5TMyLV48mlJ5fnvhzlwMxBTjlQDnL93D5vqs5T67WJdbFVr08XbCvYVsgpB8pBTjloNZTTSlUv4/p/Tjkwc5BTDpSDnHLQflr5vvXL5WFfyoGZg5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SD3FyRbqjPRaM4QAAAAAElFTkSuQmCC">
+<meta name="theme-color" content="#5aa8ec">
+<meta name="apple-mobile-web-app-title" content="Режим лені">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -27,6 +33,11 @@ canvas.layer{position:fixed;top:0;left:0;image-rendering:pixelated;pointer-event
 .px{background:var(--paper);box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset -4px -4px 0 var(--paper2),inset 4px 4px 0 var(--hi);padding:20px 18px}
 h1{font:clamp(13px,3.6vw,19px)/1.7 "Press Start 2P",monospace;margin:0;color:#b3122b;text-shadow:2px 2px 0 #f0b07a;word-break:break-word}
 .sub{margin:14px 0 0;font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+.streak{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:3px dotted #cdb57a;font:10px/1.6 "Press Start 2P",monospace}
+.streak svg{width:22px;height:22px;image-rendering:pixelated;flex:none}
+.streak b{font-weight:400;color:#b3122b}
+.streak i{font-style:normal;font-family:"Pixelify Sans",monospace;font-size:15px;font-weight:700;color:#2f6b4a}
+.streak i.no{color:#9a7a4b}
 .sub span{display:block;font-weight:600;font-size:15px;color:#6b4a2b;margin-top:4px}
 label{display:block;font:14px/1.5 "Press Start 2P",monospace;margin-bottom:12px;color:var(--ink)}
 label span{display:block;font:600 15px/1.3 "Pixelify Sans",monospace;color:#6b4a2b;margin-top:4px}
@@ -107,6 +118,18 @@ button.d.lock{opacity:.45;cursor:not-allowed;background:repeating-linear-gradien
 #achList .no b{color:#9a8a6a}
 #achList .no svg{filter:grayscale(1);opacity:.45}
 #rag{display:none}
+.vA{display:grid;gap:16px}
+.fastcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;background:#efe3c0;box-shadow:0 0 0 4px var(--ink),inset -4px -4px 0 #d8c58f,inset 4px 4px 0 #fff6d6;cursor:pointer;user-select:none}
+.fastcard:has(input:checked){background:#d9f7df;box-shadow:0 0 0 4px var(--ink),inset -4px -4px 0 #a6e3b2,inset 4px 4px 0 #f0fff2}
+.fastcard input{position:absolute;opacity:0;width:1px;height:1px}
+.fastcard .tr{width:72px;height:40px;background:#8a7a5a;box-shadow:0 0 0 3px var(--ink);position:relative;display:block}
+.fastcard .tr i{position:absolute;top:4px;left:4px;width:32px;height:32px;background:#fff;box-shadow:inset -3px -3px 0 #cfd6e0;transition:left .15s steps(3)}
+.fastcard input:checked+.tr{background:var(--ok)}
+.fastcard input:checked+.tr i{left:36px}
+.fastcard input:focus-visible+.tr{outline:3px dashed var(--hot);outline-offset:4px}
+.fastcard b{display:block;font:12px/1.5 "Press Start 2P",monospace;color:#6b4a2b}
+.fastcard input:checked~span b{color:#1f6b34}
+.fastcard small{display:block;font:700 16px/1.3 "Pixelify Sans",monospace;color:var(--ink);margin-top:4px}
 #discoOut,#discoOut:active{top:auto}
 #discoOut{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;width:min(420px,calc(100vw - 48px));font-size:12px}
 #discoOut[hidden]{display:none}
@@ -160,13 +183,15 @@ button.d.lock{opacity:.45;cursor:not-allowed;background:repeating-linear-gradien
     <section class="px">
       <h1 id="hdr" title="Тицьни, щоб змінити">ЯК Я ПОЧУВАЮСЬ???? ПИТАЄТЕ В МЕНЕ ЯК Я ПОЧУВАЮСЬ ЮЯТЬ?????</h1>
       <p class="sub">Тест САН: самопочуття, активність, настрій. ВІПС Степанівка.<span>Впиши ПІБ і натисни «Пройти тест».</span></p>
+      <div class="streak" id="streak"></div>
     </section>
     <section class="px">
       <label for="fio">ТВОЄ ПІБ<span>Прізвище, ім'я, по батькові</span></label>
       <textarea id="fio" rows="1" autocomplete="name" placeholder="Введи ПІБ" spellcheck="false"></textarea>
       <div class="err" id="err"></div>
-      <div class="runrow"><button class="btn lazy" id="lazy" type="button">ПРОЙТИ ТЕСТ</button><label class="sw" title="Швидке проходження: одразу 7 і 6 навмання"><input type="checkbox" id="fast"><span class="tr"><i></i></span><b>ШВИДКЕ ПРОХОДЖЕННЯ</b></label></div>
-      <p class="swhint">Увімкни перемикач <b>«Швидке проходження»</b> — і тест пройде сам: 7 і 6 навмання, одразу у форму.</p>
+      <div class="vA"><label class="fastcard"><input type="checkbox" id="fast" checked><span class="tr"><i></i></span><span><b>ШВИДКЕ ПРОХОДЖЕННЯ</b><small id="fastsm">Увімкнено: Пройти за один клік</small></span></label>
+      <button class="btn lazy" id="lazy" type="button">ПРОЙТИ ТЕСТ</button></div>
+
       <button class="btn small med" id="zen" type="button">РЕЖИМ МЕДИТАЦІЇ</button>
     </section>
     <p class="tip">Тицяй по пташках і світлячках</p>
@@ -430,6 +455,7 @@ function frameBody(now){
   if(plane)planeStep(dt);
   if(paras.length)parasStep(dt);
   if(car)carStep(dt);
+  if(peek)peekStep(now);
   if(disco)discoStep(dt,now);
   for(const o of [...overlays])o.draw(lx);
   if(vortexOn){vortexStep(dt,now)}else if(shakeT>0){shakeT-=dt*16.67;const a=shakeA*S;const tr=`translate(${Math.round(rnd(-a,a))}px,${Math.round(rnd(-a,a))}px)`;stage.style.transform=bg.style.transform=live.style.transform=tr}else if(stage.style.transform)stage.style.transform=bg.style.transform=live.style.transform='';
@@ -455,7 +481,7 @@ const WK=Object.keys(WEAP);
 let kills=0,kb=0,kf=0,kp=0,kx=0,km=0,combo=[];
 const detText=()=>`птахів ${kb} · світлячків ${kf} · букашок ${kx} · десанту ${km} · літаків ${kp}`;const got=new Set();
 const ACH=[[1,'ПЕРША КРОВ'],[5,'ДЗЕН-НОВАЧОК'],[10,'ГРОЗА ЛУКУ'],[25,'ПТАХИ ТЕБЕ БОЯТЬСЯ'],[50,'ВНУТРІШНІЙ СПОКІЙ ДОСЯГНУТО'],[100,'ЗЕЛЕНІ ВИЇХАЛИ ПО ТЕБЕ'],[200,'ПРОСВІТЛЕННЯ'],[500,'ТИ І Є ЛУК']];
-const ALL=[['ПЕРША КРОВ','Розчави будь-кого'],['ДЗЕН-НОВАЧОК','Розчави 5'],['ГРОЗА ЛУКУ','Розчави 10'],['ШІСТКУ РОЗБЛОКОВАНО','Розчави 10, відкриває шістку'],['ПТАХИ ТЕБЕ БОЯТЬСЯ','Розчави 25'],['ВНУТРІШНІЙ СПОКІЙ ДОСЯГНУТО','Розчави 50'],['НАЙС','Набери 69 — і хтось приїде'],['ВОНО ТОБІ НЕ ТРЕБА','Набери 69, відкриває п\'ятірку'],['НА ЛІКУВАННЯ','Тицьни по 4–1 разів 15 підряд'],['ВИПИСАЛИ','Вгадай білет на лікуванні'],['ЧЕТВІРКУ ВІДКРИТО','Набери 100'],['ТРІЙКУ ВІДКРИТО','Набери 112'],['ДВІЙКУ ВІДКРИТО','Набери 125'],['ОДИНИЧКУ ВІДКРИТО','Набери 150, кіт іде сам'],['ДИСКО-ТЕРАПІЯ','Спробуй відправити тест з п\'ятіркою'],['КІТ ПОВІРИВ','Вгадай у кота сьогоднішній білет (0–20), відкриває 4–1 одразу'],['ЗЕЛЕНІ ВИЇХАЛИ ПО ТЕБЕ','Розчави 100'],['ПРОСВІТЛЕННЯ','Розчави 200'],['ТИ І Є ЛУК','Розчави 500'],['ОРНІТОЛОГ НАВПАКИ','10 пташок'],['ЛІХТАРИКИ ВИМКНЕНО','10 світлячків'],['ЕНТОМОЛОГ-САДИСТ','10 букашок у блоці з відповідями'],['ТАРГАНІВ НЕ ШКОДА','Розчави таргана'],['ЛЕЛЕКУ ЗА ЩО?!','Розчави лелеку, великого білого птаха'],['ПАПУГА БІЛЬШЕ НЕ ПОВТОРЮЄ','Розчави рідкісного зеленого папугу'],['КОМБО! ТРИ ЗА ДВІ СЕКУНДИ','3 розчавлених за 2 секунди'],['М\'ЯСОРУБКА','6 розчавлених за 2 секунди'],['ВИКЛИКАЛИ НА КИЛИМ','Відкрий шістку і дочекайся килима'],['КІТ НЕПОХИТНИЙ','10 разів стукни кота'],['ТИ ПРОГРАВ КОТУ','30 разів стукни кота'],['ПЕРШИЙ ЗБИТИЙ','Збий літак: два влучання, дає 6 очок'],['ДЕСАНТ НЕ ВДАВСЯ','Розчави парашутиста з літака'],['ПАРАШУТ НЕ ДОПОМІГ','Розчави 5 парашутистів'],['РИКОШЕТ ВІД КОТА','Шанс 1%: кіт відіб\'є кулю в когось'],['ППО ЛУКУ','Збий 3 літаки'],['ГЕРОЙ НЕБА НАД ЛУКОМ','Збий 10 літаків']];
+const ALL=[['ПЕРШИЙ ВХІД','Відкрий сайт'],['ЗНОВУ ТИ','Зайди 5 разів'],['ПОСТІЙНИЙ КЛІЄНТ','Зайди 20 разів'],['ЖИВЕШ ТУТ','Зайди 50 разів'],['СОТНЯ ВХОДІВ','Зайди 100 разів'],['ПІЙМАВ КОТА','Тицьни кота, коли він визирає з-за краю екрана'],['ПЕРША КРОВ','Розчави будь-кого'],['ДЗЕН-НОВАЧОК','Розчави 5'],['ГРОЗА ЛУКУ','Розчави 10'],['ШІСТКУ РОЗБЛОКОВАНО','Розчави 10, відкриває шістку'],['ПТАХИ ТЕБЕ БОЯТЬСЯ','Розчави 25'],['ВНУТРІШНІЙ СПОКІЙ ДОСЯГНУТО','Розчави 50'],['НАЙС','Набери 69 — і хтось приїде'],['ВОНО ТОБІ НЕ ТРЕБА','Набери 69, відкриває п\'ятірку'],['НА ЛІКУВАННЯ','Тицьни по 4–1 разів 15 підряд'],['ВИПИСАЛИ','Вгадай білет на лікуванні'],['ЧЕТВІРКУ ВІДКРИТО','Набери 100'],['ТРІЙКУ ВІДКРИТО','Набери 112'],['ДВІЙКУ ВІДКРИТО','Набери 125'],['ОДИНИЧКУ ВІДКРИТО','Набери 150, кіт іде сам'],['ДИСКО-ТЕРАПІЯ','Спробуй відправити тест з п\'ятіркою'],['ТРИ ДНІ ПОСПІЛЬ','Проходь тест 3 дні поспіль'],['ТИЖДЕНЬ БЕЗ ПРОПУСКІВ','7 днів поспіль'],['МІСЯЦЬ ДИСЦИПЛІНИ','30 днів поспіль'],['КІТ ПОВІРИВ','Вгадай у кота сьогоднішній білет (0–20), відкриває 4–1 одразу'],['ЗЕЛЕНІ ВИЇХАЛИ ПО ТЕБЕ','Розчави 100'],['ПРОСВІТЛЕННЯ','Розчави 200'],['ТИ І Є ЛУК','Розчави 500'],['ОРНІТОЛОГ НАВПАКИ','10 пташок'],['ЛІХТАРИКИ ВИМКНЕНО','10 світлячків'],['ЕНТОМОЛОГ-САДИСТ','10 букашок у блоці з відповідями'],['ТАРГАНІВ НЕ ШКОДА','Розчави таргана'],['ЛЕЛЕКУ ЗА ЩО?!','Розчави лелеку, великого білого птаха'],['ПАПУГА БІЛЬШЕ НЕ ПОВТОРЮЄ','Розчави рідкісного зеленого папугу'],['КОМБО! ТРИ ЗА ДВІ СЕКУНДИ','3 розчавлених за 2 секунди'],['М\'ЯСОРУБКА','6 розчавлених за 2 секунди'],['ВИКЛИКАЛИ НА КИЛИМ','Відкрий шістку і дочекайся килима'],['КІТ НЕПОХИТНИЙ','10 разів стукни кота'],['ТИ ПРОГРАВ КОТУ','30 разів стукни кота'],['ПЕРШИЙ ЗБИТИЙ','Збий літак: два влучання, дає 6 очок'],['ДЕСАНТ НЕ ВДАВСЯ','Розчави парашутиста з літака'],['ПАРАШУТ НЕ ДОПОМІГ','Розчави 5 парашутистів'],['РИКОШЕТ ВІД КОТА','Шанс 1%: кіт відіб\'є кулю в когось'],['ППО ЛУКУ','Збий 3 літаки'],['ГЕРОЙ НЕБА НАД ЛУКОМ','Збий 10 літаків']];
 const TROPHY='<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#2a1a10" d="M1 0h6v1h1v3h-1v1h-1v1h-1v1h1v1h-4v-1h1v-1h-1v-1h-1v-1h-1v-3h1z"/><path fill="#ffcc33" d="M2 1h4v3h-1v1h-2v-1h-1z"/><path fill="#fff3b0" d="M2 1h1v2h-1z"/></svg>';
 function achCount(){$('achN').textContent=got.size+'/'+ALL.length}
 function achList(){$('achCount').textContent=got.size+' з '+ALL.length;$('achList').innerHTML=ALL.map(([n,h])=>`<li class="${got.has(n)?'':'no'}">${TROPHY}<div><b>${esc(n)}</b><span>${got.has(n)?'Отримано!':esc(h)}</span></div></li>`).join('')}
@@ -463,9 +489,10 @@ $('achBtn').addEventListener('click',()=>{achList();$('achM').hidden=false;$('ac
 $('achClose').addEventListener('click',()=>{$('achM').hidden=true});
 $('achM').addEventListener('click',e=>{if(e.target.id==='achM')$('achM').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('achM').hidden=true;$('catM').hidden=true}});
+try{(JSON.parse(localStorage.getItem('lazy-ach'))||[]).forEach(n=>got.add(n))}catch(e){}
 achCount();
 const toastQ=[];let toasting=false;
-function ach(name){if(got.has(name))return;got.add(name);achCount();toastQ.push(name);if(!toasting)nextToast()}
+function ach(name){if(got.has(name))return;got.add(name);achCount();try{localStorage.setItem('lazy-ach',JSON.stringify([...got]))}catch(e){}toastQ.push(name);if(!toasting)nextToast()}
 async function nextToast(){const n=toastQ.shift();if(!n){toasting=false;return}toasting=true;$('tname').textContent=n;$('toast').classList.add('show');await wait(2200);$('toast').classList.remove('show');await wait(350);nextToast()}
 const ZEN=['ВДИХ... ДАВИ... ВИДИХ...','ВІДПУСТИ ЕМОЦІЇ. І ПТАШКУ.','ТИ ВІЛЬНИЙ. ВОНИ НІ.','ВСЕСВІТ ПОСИЛАЄ ТОБІ МІШЕНІ','ДЗЕН — ЦЕ КОЛИ БІЛЬШЕ НІЧОГО НЕ ЛІТАЄ'];
 function counted(type,n){kills+=n||1;if(type==='b')kb++;else if(type==='x')kx++;else if(type==='p')kp++;else if(type==='m')km++;else kf++;$('cnt').textContent='РАХУНОК: '+kills;$('det').textContent=detText();if(km>=1)ach('ДЕСАНТ НЕ ВДАВСЯ');if(km>=5)ach('ПАРАШУТ НЕ ДОПОМІГ');if(kills%7===0)$('zzline').textContent=pick(ZEN);
@@ -587,14 +614,50 @@ function discoStep(dt,now){if(disco.phase!=='party'){introStep(dt,now);return}co
       case'squat':squash=hop>.5?2:0;oy=0;arm=hop>.5?2:3;break}
     medicDraw(lx,d.x+ox,d.y+oy,{arm,flip,squash,glasses:d.gl,legs});if(R()<.002*dt)txt(pick(DSAY),d.x,d.y-36,pick(cols))}}
 /* ---------- music ---------- */
-const TRACK={id:'DyivJpcK4i0',start:0};
+const TRACKS=[{id:'M3IexHWAYHg',start:0},{id:'OOdgvpDFfhc',start:0}];
 function stopMusic(){const mp=$('mp');mp.innerHTML='';mp.hidden=true;$('music').setAttribute('aria-pressed','false')}
 $('music').addEventListener('click',()=>{if(!$('mp').hidden){stopMusic();stopDisco();return}playMusic();startDisco('music')});
 const CAN_SOUND=/github\.io$|^localhost$/.test(location.hostname);
 function playMusic(){const mp=$('mp'),b=$('music');if(!mp.hidden)return;b.setAttribute('aria-pressed','true');
   if(!CAN_SOUND){mp.hidden=false;return}
-  const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${TRACK.id}?start=${TRACK.start}&autoplay=1&playsinline=1&rel=0`;f.allow='autoplay; encrypted-media';f.title='Пневмослон — Пошло всё в жопу, сяду на коня';
+  const f=document.createElement('iframe');const TRACK=pick(TRACKS);f.src=`https://www.youtube-nocookie.com/embed/${TRACK.id}?start=${TRACK.start}&autoplay=1&playsinline=1&rel=0`;f.allow='autoplay; encrypted-media';f.title='Музика';
   mp.appendChild(f);mp.hidden=false;b.setAttribute('aria-pressed','true')}
+/* ---------- fast switch ---------- */
+const fastUi=()=>{$('fastsm').textContent=$('fast').checked?'Увімкнено: Пройти за один клік':'Вимкнено: тест з грою'};
+try{const v=localStorage.getItem('lazy-fast');if(v!==null)$('fast').checked=v==='1'}catch(e){}
+fastUi();$('fast').addEventListener('change',()=>{fastUi();try{localStorage.setItem('lazy-fast',$('fast').checked?'1':'0')}catch(e){}});
+/* ---------- daily streak ---------- */
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function getStreak(){try{return JSON.parse(localStorage.getItem('lazy-streak'))||{n:0,last:''}}catch(e){return{n:0,last:''}}}
+const daysW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дні':'днів'};
+let visits=0;try{visits=(+localStorage.getItem('lazy-visits')||0)+1;localStorage.setItem('lazy-visits',visits)}catch(e){visits=1}
+setTimeout(()=>{ach('ПЕРШИЙ ВХІД');if(visits>=5)ach('ЗНОВУ ТИ');if(visits>=20)ach('ПОСТІЙНИЙ КЛІЄНТ');if(visits>=50)ach('ЖИВЕШ ТУТ');if(visits>=100)ach('СОТНЯ ВХОДІВ')},1500);
+function showStreak(){const st=getStreak(),today=dkey(new Date()),y=new Date();y.setDate(y.getDate()-1);
+  const alive=st.last===today||st.last===dkey(y),n=alive?st.n:0,done=st.last===today;
+  $('streak').innerHTML=`<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#e8251a" d="M3 0h1v1h1v1h1v1h1v4h-1v1h-4v-1h-1v-3h1v-1h1z"/><path fill="#ffcc33" d="M3 3h1v1h1v1h1v2h-4v-2h1z"/><path fill="#fff3b0" d="M3 5h2v2h-2z"/></svg><span>Серія: <b>${n} ${daysW(n)}</b> поспіль</span><i class="${done?'':'no'}">${done?'Сьогодні пройдено ✓':'Сьогодні ще не пройдено'}</i>`;
+  if(n>=3)ach('ТРИ ДНІ ПОСПІЛЬ');if(n>=7)ach('ТИЖДЕНЬ БЕЗ ПРОПУСКІВ');if(n>=30)ach('МІСЯЦЬ ДИСЦИПЛІНИ')}
+function markDone(){const st=getStreak(),today=dkey(new Date());if(st.last===today)return;const y=new Date();y.setDate(y.getDate()-1);
+  const n=st.last===dkey(y)?st.n+1:1;try{localStorage.setItem('lazy-streak',JSON.stringify({n,last:today}))}catch(e){}showStreak();txt(`СЕРІЯ: ${n}`,W/2,H*.3,'#ffcc33','big')}
+showStreak();
+/* ---------- install manifest (built in-page, no extra files) ---------- */
+try{const base=location.href.split('#')[0].split('?')[0];const man={name:'Режим лені',short_name:'Режим лені',description:'Тест САН',start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',background_color:'#5aa8ec',theme_color:'#5aa8ec',icons:[{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADvklEQVR4Xu3dv4scdRjAYU8OwYSQwsrGysJGiNgcVmJpo52gCLZpU9gGW4u0ltoI2uk/IFaSRhRsLKwsIoiCIZha7GRH2a/zmbnduX2e8u52uBk+vMvL7I+zNz5+8ATM9eTcB8LfBEQiIBIBkQiI5Dw9miPwxXvPzvgv3vzklxmPmjKBSAREIiASAZEIiMQWtnnTfWq6ly21c9nCWJinMBIBkQiIREAktrDNG7kXtt5eZgKRCIhEQCQCIhEQiS1s8+bd5xrZ3UaObAKRCIhEQCQCIhEQiS3sRI28jnGECUQiIBIBkQiIREAk59effiodYGnf33l+7yFv3ftp799cVUtdn0/fembvJRppwwQiERCJgEgERCIgkgPfC5vuFPc/eGHvCV1MNrWrupetd33e+fz3vdd5hAlEIiASAZEIiERAJAfewuaZbmpXYy+bt3MdlglEIiASAZEIiERAJBvYwm7cvLNzio8e3tv5yRb3snk718jVuEwmEImASAREIiASAZFsYAubGtlEjm0vW2rnOjYmEImASAREIiASAZFsYAub3vlaysgnXRzWeue+FBOIREAkAiIREImASM7e/uy3dID/Y979ILqLuz/uHGSpzzMxgUgERCIgEgGRCIhkA/fCfvju551TfPGl59JJb9m8q7He6zNNIBIBkQiIREAkAiJZcQtb6s7XKe9cU8d2NUwgEgGRCIhEQCQCIllxC5tn+tq5ESPfMnb8tnjuJhCJgEgERCIgEgGRHN0WdjX2qXm2eO4mEImASAREIiASAZEc3RZ2WI8/3H0P2ohr72/vfWpLvVPMBCIREImASAREIiCSDWxhNx6+unOKj25+nU76v7325+OdX351/drOT6Z/c3+l/+bfXObVGGECkQiIREAkAiIREMkGtrD1dq7p+7BGXhM43bnmHWeepa7GUp9dbwKRCIhEQCQCIhEQie8LO1G2MI6CpzASAZEIiERAJAe+F3aZd5FOx8hnLfrWZo6CpzASAZEIiERAJGfvfvl6OsDSvr39zd5Djrxu8HSM7Fwvf/TKShfEBCIREImASAREIiCSA98LmxrZFy4GNrXTMXLF1mMCkQiIREAkAiIREMnRbWEjDrt38E8mEImASAREIiASAZGc//rgj3QATpsJRCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8hd/s6pLplbfBgAAAABJRU5ErkJggg==',sizes:'192x192',type:'image/png'},{src:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAJTUlEQVR4Xu3dsWtdVRzAcSMPwZbSwcmlU4YsQsTl4SSOLroJFcHVNYNryOrwVkddhLrpPyBOkkUMuGTI1KGCVDAEO0vBwUWbY3r77n3fz2e+fZyTd5Mvp8P57b3/5aOXAOh5ubdlAJ4SAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIWkX3DSzQt5+8PqtVf/DVr7NazygnAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKPMAgMUYvX9/dH7A6OcvnRMAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUeQDAYoze7z9q9POXPj/ACQAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIMo8AGAx5nb//uj8gFFT79cJACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgyjwAgP9p9L7+qecHjHICAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIWt1+9ZXo1ufh7Gh/0oUcbi4m/Xy4iaW//19/+NpNtv9MU/99dgIAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIhaRfc9mdH7zU9PDiZby1PrwXkD5gdwE7X3/6Nvfr/Jj2vrnAAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKLMA9hxo/MGzA/gn+Z2vz/PlxMAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUeQALc+fu0dCKry43Q8+bH7Db5na//9TvM//NCQAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIMo8gB039X3r5gds19Lv92e7nAAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKLMA1iYq8vNwlZ8M6P33bNdtfdz6ZwAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACi9u4/eBzd+vWM3kd/enJwvQ8GZmd9fD60psPNxdDzc+MEABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQtYrue7F++fnh0NrfePPe0PPwIs3tfR6d57E+2h/6cc1tfoATAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAVG4ewNng/d2j94NPzf3+7BLv83Y5AQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAAROXmAczN+vh8Vkua2/wDtsv7uducAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAoswD2DL37zNn3s/d5gQAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABBlHgA75cnnD2e1n1uf3ZvVeni+RuclrI/2hxZwuLkYen6UEwBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJR5AAtz5/KdoRVf3f1h6Pmle/fPJ0Nb+P72raHnRz//dOjTe7zP2+UEABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQZR7AwtTu918fnw99Q6cnB0PPjxq9339u65+bpb/Po9/v4eZiVl+BEwBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQNTe/QePo1u/nrOj/es9+Lep76MH5sM8AAAWyX8BAUQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAEDUKrrvyYzeD25+AExn9Pdx1OHmYvSfzIoTAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBA1N7H370X3fo8/PTpj5MuxLwBdsnU9/u/9cXbu/TjeiYnAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAqFV037Mx9f3j64nnDcCLNPXvS40TAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlHkAO8796cC/cQIAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIha/fboj+jWAdqcAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAov4CF66sy5keM2IAAAAASUVORK5CYII=',sizes:'512x512',type:'image/png'}]};
+  $('manif').href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}))}catch(e){}
+/* ---------- peeking cat ---------- */
+const HEAD=["...oo..............oo...","..occo............occo..","..occco..........occco..","..ocpcco........occpco..","..ocppcco......occppco..","..occcccooooooooccccco..",".occcccccccccccccccccco.",".occCccccccccccccccCccco","occcccccccccccccccccccco","occEeccccccccccccccEeco.","occcccccccccccccccccccco","occcccccccnnnccccccccccco".slice(0,24),"occctcccccmnmcccccctccco","occcccccccccccccccccccco"];
+const HP={o:'#2a1a10',c:'#f29b38',C:'#c56a1a',p:'#ffaaaa',E:'#ffffff',e:'#1b1b22',n:'#e8251a',m:'#2a1a10',t:'#ff8c78'};
+let peek=null;
+function schedPeek(){setTimeout(()=>{if(!peek&&!vortexOn&&!disco&&!inWard){const k='head';peek={k,side:R()<.5?-1:1,t0:performance.now(),dur:k==='tail'?5200:4200,y:k==='tail'?rnd(H*.3,H*.8):0,x:rnd(20,W-20),pts:[]}}schedPeek()},rnd(9000,20000))}
+schedPeek();
+function peekStep(now){const p=peek,t=(now-p.t0)/1000,T=p.dur/1000,ext=Math.min(1,t/.7,(T-t)/.7);if(t>T){peek=null;return}
+  if(p.k==='tail'){const edge=p.side<0?0:W,L=26;p.pts=[];
+    for(let i=0;i<=L;i++){const f=i/L,x=edge-p.side*(i*.9-(1-ext)*L*1.1),y=p.y-i*.55+Math.sin(t*3.2+i*.22)*i*.18;if((p.side<0&&x<-2)||(p.side>0&&x>W+2))continue;p.pts.push([x,y])}
+    for(const[x,y]of p.pts)circ(lx,x,y,2,'#2a1a10');p.pts.forEach(([x,y],i)=>{circ(lx,x,y,1,(i>p.pts.length-4)?'#c56a1a':(Math.floor(i/4)%2?'#c56a1a':'#f29b38'))});return}
+  const rows=HEAD,w=24,h=rows.length,top=Math.round(H-ext*h),left=Math.round(p.x-w/2),blink=Math.floor(t*1.3)%3===0&&(t*1.3)%1<.15;
+  rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){let ch=r[i];if(ch==='.')continue;if(blink&&(ch==='E'))ch='c';lx.fillStyle=HP[ch];lx.fillRect(left+i,top+j,1,1)}});
+  p.box=[left,top,w,h]}
+function hitPeek(x,y){const p=peek;if(!p)return false;let hit=false;
+  if(p.k==='tail')hit=p.pts.some(([a,b])=>Math.hypot(a-x,b-y)<5);else if(p.box){const[l,t,w,h]=p.box;hit=x>=l&&x<=l+w&&y>=t&&y<=t+h}
+  if(hit){txt(pick(['МЯУ!','ПФФ','НЕ ЧІПАЙ','ШШШ']),x,y-8,'#ffcc33');ach('ПІЙМАВ КОТА');p.dur=Math.min(p.dur,(performance.now()-p.t0)+700)}return hit}
 function openCat(){if(four)return;$('catsay').textContent='Вгадаєш — пущу до 4–1.';$('tix').innerHTML=Array.from({length:21},(_,n)=>`<button type="button" data-t="${n}">${n}</button>`).join('');$('catM').hidden=false}
 $('tix').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||four)return;const n=+b.dataset.t,t=ri(0,20);
   if(n===t){four=true;$('catsay').textContent=`МУР. Білет №${t}. Вгадав! Проходь.`;ach('КІТ ПОВІРИВ');burst(W/2,H/2,40,['#ffcc33','#f29b38','#fff'],2.4,.06,false);setTimeout(()=>{$('catM').hidden=true;render()},1400)}
@@ -679,8 +742,9 @@ async function boom(x,y){
 }
 let swallow=false;
 addEventListener('pointerdown',e=>{
-  if(e.target.closest('#mp')||!$('achM').hidden||!$('catM').hidden||inWard||disco||medicsOn||vortexOn||e.target.closest('.ico,#lazy,#go,#shuf,.sw,#fio,#zen,#unzen'))return;
+  if(e.target.closest('#mp')||!$('achM').hidden||!$('catM').hidden||inWard||disco||medicsOn||vortexOn||e.target.closest('.ico,#lazy,#go,#shuf,.fastcard,#fio,#zen,#unzen'))return;
   const x=e.clientX/S,y=e.clientY/S;
+  if(peek&&hitPeek(x,y)){swallow=true;return}
   if(car&&x>car.x-2&&x<car.x+38&&y>H*.9-20&&y<H*.9+2){txt(pick(['ДОКУМЕНТИ!','ПАСПОРТ!','КУДИ ЇДЕМО?']),x,y-8,'#fff');swallow=true;return}
   if(plane&&plane.st==='fly'&&Math.abs(plane.x-x)<11&&Math.abs(plane.y-y)<7){hitPlane(x,y);swallow=true;return}
   for(const m of paras){if(Math.hypot(m.x-x,m.y-y)<6||(m.st==='chute'&&Math.hypot(m.x-x,m.y-9-y)<6)){paras.splice(paras.indexOf(m),1);if(m.st==='chute')burst(m.x,m.y-9,10,['#f4f6fa','#c9cfd8','#e8251a'],1,.04,false);kill(m.x,m.y,'m');swallow=true;return}}
@@ -725,8 +789,9 @@ $('lazy').addEventListener('click',async()=>{
   if(busy)return;
   const name=$('fio').value.replace(/\s+/g,' ').trim();
   if(name.length<2){$('err').textContent='Спочатку впиши прізвище!';$('fio').focus();return}
+  try{localStorage.setItem('lazy-fio',name)}catch(e){}
   $('err').textContent='';
-  if($('fast').checked){busy=true;$('lazy').disabled=true;picks=Q.map(()=>R()<.5?7:6);render();vortex($('go').href);return}
+  if($('fast').checked){busy=true;$('lazy').disabled=true;picks=Q.map(()=>R()<.5?7:6);render();markDone();vortex($('go').href);return}
   busy=true;$('lazy').disabled=true;roll();render();
   try{await attack($('lazy'))}catch(e){}
   $('res').classList.add('show');busy=false;$('lazy').disabled=false;
@@ -741,7 +806,7 @@ $('list').addEventListener('click',e=>{const cat=e.target.closest('button.cat');
   if(v===5&&!five){txt(`ЩЕ ${NEED5-kills}`,(r.left+r.width/2)/S,r.top/S,'#ff3ea5');return}
   if(v===6&&!six){txt('ЗАКРИТО',(r.left+r.width/2)/S,r.top/S,'#ff5a6e');return}
   const was=picks[i];picks[i]=v;render();if(v===6&&was!==6&&(!carpetSeen||R()<.25))carpet()});
-$('go').addEventListener('click',e=>{if(picks.includes(5)){e.preventDefault();playMusic();startDisco('five');return}ATT.stamp(target($('go')),'МОЛОДЕЦЬ')});
+$('go').addEventListener('click',e=>{if(picks.includes(5)){e.preventDefault();playMusic();startDisco('five');return}markDone();ATT.stamp(target($('go')),'МОЛОДЕЦЬ')});
 let wiping=false;
 $('clean').addEventListener('click',()=>wipeScreen());
 async function wipeScreen(){if(wiping)return;wiping=true;txt('ШУРХ-ШУРХ',W/2,H*.2,'#fff');
@@ -753,6 +818,7 @@ async function wipeScreen(){if(wiping)return;wiping=true;txt('ШУРХ-ШУРХ'
     c.fillStyle='#e8b089';c.fillRect(rx+6,ry-4,7,4);c.fillStyle='#5a86b8';for(let i=0;i<18;i+=3)c.fillRect(rx+i,ry+12,1,1+(i%2))});
   dx.clearRect(0,0,dc.width,dc.height);drips=[];goo=[];txt('ЧИСТО!',W/2,H/2,'#fff');wiping=false}
 const grow=()=>{const f=$('fio');f.style.height='auto';f.style.height=f.scrollHeight+'px'};
+try{const v=localStorage.getItem('lazy-fio');if(v){$('fio').value=v;requestAnimationFrame(grow)}}catch(e){}
 $('fio').addEventListener('input',()=>{grow();if(picks.length)render()});
 $('fio').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('lazy').click()}});
 document.fonts&&document.fonts.load('8px "Press Start 2P"');
