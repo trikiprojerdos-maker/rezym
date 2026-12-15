@@ -272,6 +272,7 @@ video{object-fit:contain}
     recUrl=URL.createObjectURL(blob);
     var d=new Date(),p=function(n){return('0'+n).slice(-2)};
     var name='speedcam-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.'+recExt;
+    if(window.AndroidBridge){var fr=new FileReader();fr.onload=function(){try{AndroidBridge.save(name,blob.type||'video/webm',String(fr.result).split(',')[1])}catch(e){}};fr.readAsDataURL(blob)}
     var a=document.createElement('a');a.href=recUrl;a.download=name;a.textContent='Сохранить видео';
     $('status').textContent='';$('status').appendChild(a);
     try{document.body.appendChild(a);a.style.display='none';a.click();a.remove()}catch(e){}
