@@ -43,7 +43,7 @@ video{object-fit:contain}
   var v=$('v'),ov=$('ov'),ctx=ov.getContext('2d');
   var CLS={car:1.5,truck:3.2,bus:3.2,motorcycle:1.4};   // типичная высота ТС, м
   var HFOV=66;                                          // угол обзора основной камеры, °
-  var SIZES=[320,416,512,640],si=2;                     // автонастройка разрешения для нейросети
+  var SIZES=[320,416,512,640],si=1;                     // автонастройка разрешения для нейросети
   var model=null,ready=false,tracks=[],nextId=1,K=1,held=null,seenOther='';
   var detFps=12,lastDet=0,detCount=0;
   var dc=document.createElement('canvas'),dctx=dc.getContext('2d');
@@ -67,11 +67,13 @@ video{object-fit:contain}
     $('msg').textContent='Разреши доступ к камере';
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('Камера недоступна. Открой страницу по https://');return}
     if(!window.cocoSsd){fail('Не загрузилась нейросеть. Нужен интернет — обнови страницу.');return}
+    var ml=cocoSsd.load({base:'lite_mobilenet_v2'});ml.catch(function(){});   // нейросеть грузится параллельно с камерой
     navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}})
     .then(function(s){v.srcObject=s;return v.play()})
-    .then(function(){
-      $('msg').textContent='Загружаю нейросеть…';size();
-      return cocoSsd.load({base:'lite_mobilenet_v2'});
+    .then(function(){$('msg').textContent='Загружаю нейросеть…';size();return ml})
+    .then(function(m){
+      var w=document.createElement('canvas');w.width=416;w.height=234;
+      return m.detect(w,1,0.9).then(function(){return m});     // прогрев: первый кадр без задержки
     }).then(function(m){
       model=m;ready=true;$('msg').textContent='';
       try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
@@ -87,7 +89,7 @@ video{object-fit:contain}
     var dw=SIZES[si];dc.width=dw;dc.height=Math.round(dw*vh/vw);
     dctx.drawImage(v,0,0,dc.width,dc.height);
     var f=vw/dw;
-    model.detect(dc,10,0.3).then(function(preds){
+    model.detect(dc,5,0.3).then(function(preds){
       var t1=performance.now();
       if(lastDet)detFps=detFps*0.9+(1000/(t1-lastDet))*0.1;lastDet=t1;
       preds.forEach(function(p){p.bbox=[p.bbox[0]*f,p.bbox[1]*f,p.bbox[2]*f,p.bbox[3]*f]});
@@ -139,8 +141,8 @@ video{object-fit:contain}
     return den>0?num/den:0;
   }
   function calc(tr,t){
-    var h=tr.hist.filter(function(s){return t-s.t<1500});
-    if(h.length<4||h[h.length-1].t-h[0].t<400)return;
+    var h=tr.hist.filter(function(s){return t-s.t<1000});
+    if(h.length<3||h[h.length-1].t-h[0].t<250)return;
     var W=v.videoWidth,f=(W/2)/Math.tan(HFOV*Math.PI/360),H=CLS[tr.cls];
     var ts=[],X=[],Z=[];
     h.forEach(function(s){
@@ -149,7 +151,7 @@ video{object-fit:contain}
     });
     var raw=Math.hypot(slope(ts,X),slope(ts,Z))*3.6;
     if(raw<5)raw=0;
-    tr.raw=tr.raw==null?raw:tr.raw*0.6+raw*0.4;
+    tr.raw=tr.raw==null?raw:tr.raw*0.4+raw*0.6;
     tr.kmh=tr.raw*K;
   }
 
