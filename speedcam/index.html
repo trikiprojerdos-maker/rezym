@@ -36,7 +36,7 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
     <video id="v" playsinline muted autoplay></video>
     <canvas id="ov"></canvas>
     <div id="hud">
-      <div id="speed"><b id="spd">—</b> <span>км/ч</span><small id="spdsub">наведи на машину</small></div>
+      <div id="speed"><b id="spd">—</b> <span>км/ч</span><small id="spdsub">ищу машины в кадре…</small></div>
       <div id="status">камера выкл.</div>
     </div>
     <div id="start">
@@ -69,7 +69,7 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
   var v=$('v'),ov=$('ov'),ctx=ov.getContext('2d');
   // реальная высота типичного ТС, м
   var CLS={car:1.5,truck:3.2,bus:3.2,motorcycle:1.4};
-  var model=null,started=false,tracks=[],nextId=1,K=1,lastMain=null,detFps=10,lastDet=0;
+  var seenOther='',model=null,started=false,tracks=[],nextId=1,K=1,lastMain=null,detFps=10,lastDet=0;
   try{var k0=parseFloat(localStorage.getItem('speedcam_k'));if(k0>0.2&&k0<5)K=k0}catch(e){}
   showK();
 
@@ -117,7 +117,7 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
   function tick(){
     if(!started)return;
     var t0=performance.now();
-    model.detect(v,8).then(function(preds){
+    model.detect(v,10,0.3).then(function(preds){
       var t1=performance.now(),t=(t0+t1)/2;
       if(lastDet){detFps=detFps*0.9+(1000/(t1-lastDet))*0.1}lastDet=t1;
       update(preds,t);render();
@@ -128,7 +128,8 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
 
   function update(preds,t){
     var W=v.videoWidth;
-    var dets=preds.filter(function(p){return CLS[p.class]&&p.score>0.45}).map(function(p){
+    var oth={};preds.forEach(function(p){if(!CLS[p.class])oth[p.class]=1});seenOther=Object.keys(oth).slice(0,3).join(', ');
+    var dets=preds.filter(function(p){return CLS[p.class]&&p.score>0.3}).map(function(p){
       return {cls:p.class,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],cx:p.bbox[0]+p.bbox[2]/2,cy:p.bbox[1]+p.bbox[3]/2};
     });
     var used={};
@@ -138,7 +139,7 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
         if(used[tr.id])return;
         var dx=tr.last.cx-d.cx,dy=tr.last.cy-d.cy,dist=Math.hypot(dx,dy);
         var sc=tr.last.h/d.h;
-        if(dist<W*0.2&&sc>0.6&&sc<1.7&&dist<bd){bd=dist;best=tr}
+        if(dist<W*0.3&&sc>0.55&&sc<1.8&&dist<bd){bd=dist;best=tr}
       });
       if(!best){best={id:nextId++,cls:d.cls,hist:[],kmh:null,raw:null,born:t};tracks.push(best)}
       used[best.id]=1;best.last=d;best.seen=t;
@@ -160,7 +161,7 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
 
   function calc(tr,t){
     var h=tr.hist.filter(function(s){return t-s.t<1500});
-    if(h.length<5||h[h.length-1].t-h[0].t<600)return;
+    if(h.length<4||h[h.length-1].t-h[0].t<400)return;
     var W=v.videoWidth;
     var hfov=parseFloat($('fov').value)*Math.PI/180;
     var f=(W/2)/Math.tan(hfov/2);          // фокусное в пикселях
@@ -197,8 +198,8 @@ button.main{background:var(--ok);color:#06210f;border:0;font-weight:700}
       $('spdsub').textContent='примерно, ±20% · '+main.cls;
       lastMain={raw:main.raw,t:performance.now()};
     }else if(!tracks.length){
-      $('spdsub').textContent='наведи на машину';
-    }else{$('spdsub').textContent='измеряю…'}
+      $('spdsub').textContent='ищу машины в кадре…'+(seenOther?' (вижу: '+seenOther+')':'');
+    }else{$('spdsub').textContent='захватил '+tracks.length+' — измеряю…'}
   }
   size();
 })();
