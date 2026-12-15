@@ -142,14 +142,18 @@ video{object-fit:contain}
   }
   function calc(tr,t){
     var h=tr.hist.filter(function(s){return t-s.t<1000});
-    if(h.length<3||h[h.length-1].t-h[0].t<250)return;
+    if(h.length<2||h[h.length-1].t-h[0].t<60)return;   // уже по двум кадрам показываем предварительную скорость
     var W=v.videoWidth,f=(W/2)/Math.tan(HFOV*Math.PI/360),H=CLS[tr.cls];
     var ts=[],X=[],Z=[];
     h.forEach(function(s){
       var z=f*H/s.h;
       ts.push((s.t-h[0].t)/1000);Z.push(z);X.push((s.cx-W/2)*z/f);
     });
-    var raw=Math.hypot(slope(ts,X),slope(ts,Z))*3.6;
+    var n=ts.length-1,full=h.length>=3&&ts[n]>=0.25,vxv,vzv;
+    if(full){vxv=slope(ts,X);vzv=slope(ts,Z)}
+    else{vxv=(X[n]-X[0])/ts[n];vzv=(Z[n]-Z[0])/ts[n]}
+    tr.prelim=!full;
+    var raw=Math.hypot(vxv,vzv)*3.6;
     if(raw<5)raw=0;
     tr.raw=tr.raw==null?raw:tr.raw*0.4+raw*0.6;
     tr.kmh=tr.raw*K;
@@ -186,7 +190,7 @@ video{object-fit:contain}
     smooth(now);
     var m=mainTrack(),txt='—',sub;
     if(m){held={kmh:m.kmh,t:now,cls:m.cls};}
-    if(m){txt=String(Math.round(m.kmh));sub='примерно, ±20% · '+m.cls}
+    if(m){txt=String(Math.round(m.kmh));sub=(m.prelim?'уточняю… · ':'примерно, ±20% · ')+m.cls}
     else if(held&&now-held.t<3000){txt=String(Math.round(held.kmh));sub='последняя проезжавшая'}
     else if(!ready){sub='запускаюсь…'}
     else if(!tracks.length){sub='ищу машины в кадре…'+(seenOther?' (вижу: '+seenOther+')':'')}
